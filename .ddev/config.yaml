@@ -1,4 +1,4 @@
-name: plugin-name
+name: siege-duel
 type: php
 docroot: .ddev/wordpress
 php_version: "8.4"
