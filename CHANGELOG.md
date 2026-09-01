@@ -20,3 +20,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Trimmed the Traduttore Registry guide to the plugin variant and corrected its namespace example
 - Excluded `docs/`, `codecov.yml` and `package-lock.json` from the distributable archive
+- Restored `.wp-env.json` for plugin mode; the E2E workflow requires it in both modes
