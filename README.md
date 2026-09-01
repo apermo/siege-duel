@@ -1,75 +1,82 @@
-# template-wordpress
+# Siege Duel
 
-[![PHP CI](https://github.com/apermo/template-wordpress/actions/workflows/ci.yml/badge.svg)](https://github.com/apermo/template-wordpress/actions/workflows/ci.yml)
+[![PHP CI](https://github.com/apermo/siege-duel/actions/workflows/ci.yml/badge.svg)](https://github.com/apermo/siege-duel/actions/workflows/ci.yml)
 [![License: GPL v2+](https://img.shields.io/badge/License-GPLv2+-blue.svg)](LICENSE)
 
-GitHub template repository for bootstrapping WordPress plugins and themes. Ships both plugin and theme scaffolding; a `setup.sh` script lets developers choose their mode and configures the project accordingly.
+A local 1v1 arcade game for WordPress. Two players share one keyboard and one map: claim a castle, arm it with cannons,
+shell your rival's fortifications, then race a twenty-second timer to rebuild your walls from falling polyomino pieces.
+Firepower comes from territory, so the only way to shoot more is to build better.
+
+Player 1 plays on `W` `A` `S` `D`, player 2 on the arrow keys. Both play at the same time, in every phase.
+
+> **An independent fan project.** Siege Duel is an original, non-commercial homage to the build-and-bombard castle-siege
+> games of the early 1990s. It is **not affiliated with, endorsed by or derived from** any commercial game, and contains
+> no code, art, audio or data from one. Game titles mentioned in the documentation belong to their respective owners.
+> See [docs/legal.md](docs/legal.md).
+
+## Status
+
+**Design stage. There is no game code yet.**
+
+This repository currently holds the plugin scaffold and the design documentation. Implementation planning is the next
+step — see [docs/roadmap.md](docs/roadmap.md).
+
+## Documentation
+
+| Document | What it covers |
+| --- | --- |
+| [docs/game-design.md](docs/game-design.md) | Design pillars, the four-phase loop, map, tiles, controls, scope |
+| [docs/game-rules.md](docs/game-rules.md) | Normative rule set with defaults — the testable reference |
+| [docs/wordpress-integration.md](docs/wordpress-integration.md) | Block surface, runtime boundary, i18n, a11y |
+| [docs/legal.md](docs/legal.md) | Fan-project statement, heritage, asset policy, contribution rules |
+| [docs/roadmap.md](docs/roadmap.md) | Milestones from documentation to first release |
+| [docs/traduttore-registry.md](docs/traduttore-registry.md) | Optional self-hosted translation delivery |
 
 ## Requirements
 
 - PHP 8.1+
-- WordPress 6.4+ (required by `wp_admin_notice()`)
+- WordPress 6.4+
 - Composer
-- Node.js 20+ and npm (activates husky pre-commit hook, runs Playwright)
+- Node.js 20+ and npm (activates the husky hooks, runs Playwright)
 - [DDEV](https://ddev.readthedocs.io/) (for local development)
-
-## Installation
-
-1. [Create a new repository from this template](https://github.com/apermo/template-wordpress/generate)
-2. Clone your new repository
-3. Run the setup script:
-
-```bash
-bash setup.sh
-```
-
-The script prompts for:
-- **Slug** (kebab-case, e.g. `my-plugin`)
-- **Namespace** (e.g. `Apermo\MyPlugin`)
-- **Composer package name**
-- **Mode** (`plugin` or `theme`)
-
-It replaces all placeholders, removes irrelevant mode files, configures DDEV, and optionally sets up GitHub labels and branch protection.
 
 ## Development
 
 ```bash
 composer install
-npm install              # Activates husky hook + installs Playwright
-composer cs              # Run PHPCS
-composer cs:fix          # Fix PHPCS violations
-composer analyse         # Run PHPStan
-composer test            # Run all tests
-composer test:unit       # Run unit tests only
+npm install               # Activates husky hooks + installs Playwright
+composer cs               # Run PHPCS
+composer cs:fix           # Fix PHPCS violations
+composer analyse          # Run PHPStan
+composer test             # Run all tests
+composer test:unit        # Run unit tests only
 composer test:integration # Run integration tests only
-npm run test:e2e         # Run Playwright E2E tests (incl. WCAG 2.1 AA a11y checks)
+npm run test:e2e          # Run Playwright E2E tests (incl. WCAG 2.1 AA a11y checks)
 ```
 
-### Local WordPress Environment
+### Local WordPress environment
 
 ```bash
 ddev start && ddev orchestrate
 ```
 
-Uses [ddev-orchestrate](https://github.com/apermo/ddev-orchestrate) to download WordPress, create `wp-config.php`, install, and activate the plugin/theme.
+Uses [ddev-orchestrate](https://github.com/apermo/ddev-orchestrate) to download WordPress, create `wp-config.php`,
+install it, and activate the plugin.
 
-### Git Hooks
+### Git hooks
 
-The pre-commit hook (PHPCS + PHPStan) is managed by [husky](https://typicode.github.io/husky/)
-and activates automatically after `npm install`. A `commit-msg` hook also
-validates the conventional-commit format locally so invalid messages are
-rejected at `git commit` time, matching the `pr-validation` CI workflow.
-No manual configuration required.
+The pre-commit hook (PHPCS + PHPStan) and the `commit-msg` hook (conventional commits, 50-character subject cap) are
+managed by [husky](https://typicode.github.io/husky/) and activate automatically after `npm install`.
 
-## Translations
+## Contributing
 
-Optional, opt-in self-hosted translation delivery. Wire a plugin or theme up to a self-hosted GlotPress server (via
-`wearerequired/traduttore-registry`) so any install receives translations at runtime. See
-[docs/traduttore-registry.md](docs/traduttore-registry.md) for the copy-paste scaffold.
+Contribute **original work only**. Assets, audio, code or data extracted from or traced over a commercial game will be
+rejected, including as placeholders. The full policy is in [docs/legal.md](docs/legal.md).
 
-## Template Sync
+## Template sync
 
-To pull upstream template changes into a derived project:
+This project is derived from [apermo/template-wordpress](https://github.com/apermo/template-wordpress). To pull
+upstream template changes:
 
 ```bash
 git remote add template https://github.com/apermo/template-wordpress.git
