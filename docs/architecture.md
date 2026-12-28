@@ -13,8 +13,10 @@ may be refined when the code is written. The dependency rules may not be changed
 2. **The frontend is replaceable.** A different renderer can be swapped in without touching the rules.
 3. **The game is potentially skinnable.** A later iteration can change how it looks and sounds without changing how it
    plays.
+4. **The game runs without WordPress.** The same build can be embedded by the block or served as a standalone frontend.
 
-All three follow from one constraint: **the simulation does not know how it is displayed.**
+The first three follow from one constraint: **the simulation does not know how it is displayed.** The fourth follows
+from another: **only the host knows about WordPress.**
 
 ## Modules
 
@@ -24,12 +26,25 @@ All three follow from one constraint: **the simulation does not know how it is d
 | Renderer | Draws state, plays visual effects | Simulation's public types, theme |
 | Audio | Plays sounds in response to events | Simulation's public types, theme |
 | Input | Tracks held keys, maps them to player commands | Simulation's public types |
+| Score client | Submits finished matches, fetches rankings | Simulation's public types |
 | Shell | Game loop, wiring, pause and focus handling, live region | all of the above |
-| Block | Registration, attributes, editor placeholder, mounting | Shell |
+| Host | Mounts the shell and passes in its configuration | Shell |
 
-The simulation imports no DOM, WordPress, timer or rendering API. Renderer, audio and input never import each other.
+The simulation imports no DOM, WordPress, timer or rendering API. Renderer, audio, input and score client never import
+each other.
 
-The PHP side stays thin: it registers the block, sanitises its attributes and enqueues assets. It contains no rules.
+### Hosts
+
+The **block** is the first host. It covers registration, attributes, the editor placeholder and mounting. A **standalone
+page** is a potential second host, and needs no changes to the modules above. Translations use the `@wordpress/i18n`
+package, which also works outside WordPress; the host supplies the translation data.
+
+### Backend
+
+The PHP side has two jobs: hosting the block, and providing the [score API](score-api.md). It contains no game rules.
+
+The shell receives the score client as an **optional** dependency, configured by the host with the API's address.
+Without one, the game plays normally and offers no submission. The simulation is unaware that scores are collected.
 
 ## Simulation
 
@@ -108,7 +123,7 @@ A skin is a different theme object. The following rules apply to any future skin
 - A skin cannot change timing, grid dimensions, hit areas or any other rule.
 - Players must remain distinguishable by pattern or shape as well as colour, and contrast requirements still apply.
 - Assets are original work, as required by [legal.md](legal.md).
-- Player-facing text is not part of a skin. It stays translatable through `wp.i18n`.
+- Player-facing text is not part of a skin. It stays translatable.
 
 ## Tooling and tests
 
@@ -121,14 +136,16 @@ A skin is a different theme object. The following rules apply to any future skin
 
 ## Configuration
 
-Balance values reach the simulation as a configuration object when a match starts. They come from block attributes. There
-is no settings page until a concrete need for site-wide defaults appears.
+Balance values reach the simulation as a configuration object when a match starts. They come from the host, which for
+the block means its attributes. The settings the score API needs, such as allowed origins, are separate and never
+contain balance values.
 
 ## Deliberately not built yet
 
 - A skin picker or more than one skin.
 - A public API for third-party skins or renderers.
 - A second production renderer.
+- The standalone frontend itself. Only the boundaries that make it possible are in scope.
 
 With a single real skin and renderer, any public API would be a guess. The internal boundaries above are enough to add
 these later.
@@ -138,5 +155,6 @@ these later.
 - Simulation step rate.
 - Fullscreen mode and the minimum WordPress version — see
   [wordpress-integration.md](wordpress-integration.md).
+- The open points in [score-api.md](score-api.md), chiefly how results are ranked.
 - The gameplay questions in [game-rules.md](game-rules.md) §12. Contested regions (rule 4.6) should be settled first,
   because they affect the sealing algorithm.

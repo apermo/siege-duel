@@ -28,6 +28,7 @@ step — see [docs/roadmap.md](docs/roadmap.md).
 | [docs/game-design.md](docs/game-design.md) | Design pillars, the four-phase loop, map, tiles, controls, scope |
 | [docs/game-rules.md](docs/game-rules.md) | Normative rule set with defaults — the testable reference |
 | [docs/architecture.md](docs/architecture.md) | Module boundaries, simulation, replaceable renderer, skins |
+| [docs/score-api.md](docs/score-api.md) | Optional score collection: REST API, storage, abuse, privacy |
 | [docs/wordpress-integration.md](docs/wordpress-integration.md) | Block surface, runtime boundary, i18n, a11y |
 | [docs/legal.md](docs/legal.md) | Fan-project statement, heritage, asset policy, contribution rules |
 | [docs/roadmap.md](docs/roadmap.md) | Milestones from documentation to first release |

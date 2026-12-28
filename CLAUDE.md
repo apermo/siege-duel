@@ -21,7 +21,8 @@ The design lives in `docs/` and is the source of truth for behaviour:
 - `docs/game-rules.md` — the normative rule set, numbered and testable. When an implementation and this file disagree,
   one of them is a bug; decide which before writing code.
 - `docs/architecture.md` — module boundaries, simulation, renderer contract, theming, tooling.
-- `docs/wordpress-integration.md` — block surface, client-only runtime boundary, i18n, accessibility, security.
+- `docs/score-api.md` — optional score collection: REST API, storage, abuse prevention, privacy.
+- `docs/wordpress-integration.md` — block surface, runtime boundary, i18n, accessibility, security.
 - `docs/legal.md` — fan-project statement and asset policy.
 - `docs/roadmap.md` — milestones.
 - `docs/traduttore-registry.md` — optional self-hosted translation delivery.
@@ -31,8 +32,11 @@ The design lives in `docs/` and is the source of truth for behaviour:
 These are decisions, not preferences. Changing any of them is a conversation, not a refactor.
 
 - **Block, never a shortcode.** The game is embedded through the `siege-duel/game` block.
-- **Client-only runtime.** A match makes no server requests and writes no match state to the database. Adding a REST
-  route or an option for game state breaks the design in `docs/wordpress-integration.md`.
+- **No server during a match.** Playing makes no server requests. Only a finished match may be submitted, once and with
+  the players' consent, to the score API in `docs/score-api.md`. The game must stay fully playable without it.
+- **The game does not depend on WordPress.** Only the host layer knows about it, so a standalone frontend stays
+  possible.
+- **Submitted scores are unverified.** Treat them as untrusted input and never present them as proven.
 - **Original assets only.** No code, art, audio, level data or branding from any commercial game, not even as a
   placeholder. See `docs/legal.md`.
 - **No trademarked game title** in the plugin name, slug, text domain, package name, block name, identifiers, asset

@@ -128,7 +128,8 @@ wall that you cannot immediately plug, and cannons sitting in a breach do not se
 - **Round limit.** If both players survive the configured round limit, the winner is decided by sealed castles, then by
   total sealed area, then by standing cannons. If all three tie, the match is a draw.
 
-There is no score in points. The map is the scoreboard.
+There is no score in points. The map is the scoreboard. Finished matches can be submitted to an optional leaderboard,
+which records how they ended — see [score-api.md](score-api.md).
 
 ## Controls
 
@@ -159,7 +160,7 @@ Recording these keeps the first implementation honest:
 - Online or split-device multiplayer.
 - A computer opponent.
 - More than two players.
-- Persistent accounts, ranked play or server-side leaderboards.
+- Player accounts, matchmaking or verified competitive play. The optional leaderboard is anonymous and unverified.
 - Campaign or level progression.
 
 ## Tuning parameters

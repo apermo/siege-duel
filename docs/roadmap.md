@@ -54,7 +54,17 @@ The prototype becomes a plugin someone can install.
 - Internationalisation of every player-facing string.
 - E2E coverage: the block renders, the game boots, and the page passes the axe-core audit.
 
-## M5 — Presentation and accessibility pass
+## M5 — Score backend
+
+Finished matches can be collected and listed. Defined in [score-api.md](score-api.md).
+
+- Settle the open questions there, above all the ranking.
+- Custom table, REST endpoints, validation and rate limiting, covered by integration tests.
+- Settings for enabling collection, allowed origins and retention, plus moderation in the admin.
+- Score client and the submission step after a match.
+- Privacy policy text and complete removal on uninstall.
+
+## M6 — Presentation and accessibility pass
 
 The point at which the game stops looking like a prototype.
 
@@ -68,7 +78,8 @@ The point at which the game stops looking like a prototype.
 
 Explicitly not in the path to a release, and not to be designed for in advance:
 
-- A shared leaderboard, which would break the client-only runtime boundary and needs its own security design.
+- A standalone frontend outside WordPress, using the same game build and the score API. The boundaries in
+  [architecture.md](architecture.md) keep it possible; nothing further is built for it.
 - Alternative maps or a map editor.
 - More than two players.
 - Online play.

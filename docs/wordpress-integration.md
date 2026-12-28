@@ -12,26 +12,25 @@ The game is embedded through a **block**. There is no shortcode, and none will b
 - Category: `widgets` (or `embed`; to be confirmed when the block is built).
 - The block renders a container element on the front end. The game itself is driven entirely by client-side JavaScript
   inside that container.
-- Block attributes cover presentation and balance overrides only — grid size, round limit, phase durations. Nothing
-  about a match is stored server-side.
+- Block attributes cover presentation and balance overrides only — grid size, round limit, phase durations.
 
 Editor behaviour: the block shows a static placeholder in the editor rather than a running game. An editor that starts
 capturing arrow keys and `Space` for a game is an editor that has stopped working.
 
 ## Runtime boundary
 
-A match is a purely client-side affair.
+Playing is a purely client-side affair. The server is involved only once a match is over.
 
 - No REST requests, admin-ajax calls or page reloads happen during a match.
-- No match state is written to the database. There is no post type, no option and no user meta for game state.
-- The only persistence in scope is `localStorage` for per-browser conveniences such as the last chosen key mapping or a
-  local best-round count. It must be optional, wrapped so that a browser blocking site data still runs the game, and
-  never treated as authoritative.
+- No in-progress match state ever reaches the server.
+- After a match, the players may submit its result to the score API. That API, its storage and its security model are
+  defined in [score-api.md](score-api.md).
+- The game stays fully playable when the score API is disabled or unreachable.
+- `localStorage` holds per-browser conveniences such as the last chosen key mapping. It must be optional, wrapped so
+  that a browser blocking site data still runs the game, and never treated as authoritative.
 
-This boundary is what keeps the plugin cheap to host and free of the security surface a score-submission endpoint would
-carry. If a shared leaderboard is ever wanted, it is a separate feature with its own design: authenticated writes,
-nonces, capability checks, rate limiting and a server-side validation story for scores that a client can trivially
-fabricate.
+The game itself does not depend on WordPress. The block is one host for it; a standalone page is another. See
+[architecture.md](architecture.md).
 
 ## Assets
 
@@ -43,7 +42,8 @@ fabricate.
 
 - Text domain: `siege-duel`.
 - Every player-facing string is translatable, including in-canvas UI text such as phase names and the countdown label.
-  JavaScript strings go through `wp.i18n`, with the script's translations registered so they are actually loaded.
+  JavaScript strings go through `@wordpress/i18n`, with the script's translations registered so they are actually
+  loaded.
 - Numbers, timers and any score display must be formatted for the active locale rather than hard-coded to English
   conventions.
 - Optional self-hosted translation delivery is available through the template's Traduttore scaffold; see
@@ -75,19 +75,20 @@ game accessible to a player who cannot see it, and the documentation should not 
 
 ## Privacy and compliance
 
-- The plugin sets no cookies and collects no personal data.
+- The plugin sets no cookies.
+- Personal data is collected only through the optional score API — see the privacy section of
+  [score-api.md](score-api.md).
 - No third-party requests are made from the front end.
-- `uninstall.php` removes any option the plugin creates. As long as the runtime boundary above holds, there is very
-  little to remove.
+- `uninstall.php` removes every option and table the plugin creates.
 
 ## Security notes
 
-Small surface, but not zero:
+The score API has its own security model in [score-api.md](score-api.md). For everything else:
 
 - Block attributes are author-supplied and must be sanitised and bounds-checked on render. A grid of 100000 columns is
   an author mistake, not an attack, and should still fail safely.
 - Any value that reaches the DOM is escaped at output.
-- Nothing in the game loop trusts client input, because nothing in the game loop reaches the server.
+- Nothing in the game loop reaches the server. Submitted results do, and are treated as untrusted input.
 
 ## Open questions
 
