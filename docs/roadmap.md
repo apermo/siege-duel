@@ -81,6 +81,7 @@ Explicitly not in the path to a release, and not to be designed for in advance:
 
 - A standalone frontend outside WordPress, using the same game build and the score API. The boundaries in
   [architecture.md](architecture.md) keep it possible; nothing further is built for it.
+- Easier handling of deletion requests for submitted scores — see [score-api.md](score-api.md).
 - Alternative maps or a map editor.
 - More than two players.
 - Online play.

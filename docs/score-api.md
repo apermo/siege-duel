@@ -139,8 +139,18 @@ score. All values are editable by the site owner.
 Deleting results that drop off is permanent. If a later version adds a leaderboard or changes a ranking, those results
 are not available to it.
 
+## Deletion requests
+
+The first version has no self-service deletion and collects no email address. A player contacts the site owner, who
+decides on the request and handles it manually in the admin.
+
+Kept for later, and not designed yet:
+
+- An optional email address with a submission, never published, so that a request sent from that address can be matched
+  to its results.
+- Removing only the personal data, meaning the email address and if necessary the name, while the result itself stays.
+
 ## Open questions
 
 - Whether the provisional leaderboards hold up in real matches, in particular whether Common Ground has a practical
   maximum that many pairs reach.
-- How a player without an account can prove that a result is theirs when requesting deletion.
