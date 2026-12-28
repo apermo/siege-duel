@@ -16,10 +16,17 @@ Player 1 plays on `W` `A` `S` `D`, player 2 on the arrow keys. Both play at the 
 
 ## Status
 
-**Design stage. There is no game code yet.**
+**Prototype stage.** The game can be played as a standalone page. It is not embedded in WordPress yet, and the score
+server does not exist: results are prepared for sending but go nowhere. See [docs/roadmap.md](docs/roadmap.md).
 
-This repository currently holds the plugin scaffold and the design documentation. Implementation planning is the next
-step — see [docs/roadmap.md](docs/roadmap.md).
+### Play the prototype
+
+```bash
+npm install
+npm run build
+```
+
+Then open `frontend/index.html` in a browser. No web server is needed.
 
 ## Documentation
 
@@ -39,7 +46,7 @@ step — see [docs/roadmap.md](docs/roadmap.md).
 - PHP 8.2+
 - WordPress 6.4+
 - Composer
-- Node.js 20+ and npm (activates the husky hooks, runs Playwright)
+- Node.js 22.22.2+, 24.15+ or 26+ and npm (activates the husky hooks, runs Playwright)
 - [DDEV](https://ddev.readthedocs.io/) (for local development)
 
 ## Development
@@ -53,6 +60,11 @@ composer analyse          # Run PHPStan
 composer test             # Run all tests
 composer test:unit        # Run unit tests only
 composer test:integration # Run integration tests only
+npm run build             # Build the frontend
+npm start                 # Rebuild the frontend on every change
+npm run lint:js           # Lint the frontend
+npm run test:js           # Run the frontend unit tests in watch mode (add -- --run for a single run)
+npm run test:frontend     # Play the built frontend in a browser
 npm run test:e2e          # Run Playwright E2E tests (incl. WCAG 2.1 AA a11y checks)
 ```
 

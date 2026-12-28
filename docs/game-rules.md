@@ -259,11 +259,10 @@ may resume. The board is hidden while the match is paused, so that a pause canno
 
 ## 12. Open questions
 
-Points the design does not yet settle. The first needs a decision during implementation planning; the others need real
-matches.
+Points the design does not yet settle. All of them need real matches.
 
-- How do cursors and pieces move while a key is held: how long until the first repeat, and how fast after that? Confirm
-  and rotate should react once per key press.
+- Do held keys feel right? Cursors and pieces currently move one tile at once, repeat after 0.2 seconds and then move 15
+  tiles per second. Confirm and rotate react once per key press.
 - Do attack and defence balance? The defaults for flight time, phase length, cannon allowance and cannon hits are
   estimates.
 - Is a 10-round limit the right match length?

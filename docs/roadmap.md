@@ -9,8 +9,8 @@ are no dates.
 written down: [game-design.md](game-design.md), [game-rules.md](game-rules.md),
 [wordpress-integration.md](wordpress-integration.md), [legal.md](legal.md).
 
-No game code exists yet, by intent. Implementation planning (M1) has begun with the decisions in
-[architecture.md](architecture.md); the build plan itself is still to be written.
+A playable frontend prototype covers most of M2 and M3. It runs as a standalone page, without WordPress and without a
+server. It has not been balanced, has no sound, and is not embedded in the plugin yet.
 
 ## M1 — Implementation planning
 

@@ -9,9 +9,9 @@ cycling through four timed phases — claim a castle, arm it with cannons, bomba
 
 **PHP 8.2+, WordPress 6.4+.** Strict types everywhere (`declare(strict_types=1)`).
 
-**Current stage: design only.** The repository holds the plugin scaffold and the design documentation. No game code
-exists yet, and the build plan has not been written. Do not start building game logic without an explicit
-instruction — see `docs/roadmap.md` for the intended sequence.
+**Current stage: frontend prototype.** `frontend/` holds a playable standalone game without WordPress or a server. The
+block and the score API do not exist yet. Do not start on either without an explicit instruction — see
+`docs/roadmap.md` for the intended sequence.
 
 ## Documentation
 
@@ -57,8 +57,8 @@ These are decisions, not preferences. Changing any of them is a conversation, no
 - E2E + a11y: Playwright + `@axe-core/playwright` via `e2e/helpers/a11y.js`
   (WCAG 2.1 AA defaults). Sample `e2e/a11y.spec.js` ships as `test.skip` —
   unskip once the block has a rendered surface worth auditing.
-- No JavaScript unit test runner is configured yet. The decision is Jest through
-  `@wordpress/scripts` — see `docs/architecture.md`.
+- Frontend unit tests: Vitest through `@wordpress/scripts`, next to the code in
+  `frontend/src/`. Browser tests of the built page live in `frontend/e2e/`.
 
 ## Commands
 
@@ -69,6 +69,10 @@ composer analyse         # Run PHPStan
 composer test            # Run all tests
 composer test:unit       # Run unit tests only
 composer test:integration # Run integration tests only
+npm run build            # Build the frontend
+npm run lint:js          # Lint the frontend
+npm run test:js -- --run # Run frontend unit tests once
+npm run test:frontend    # Play the built frontend in a browser (run build first)
 npm run test:e2e         # Run Playwright E2E tests
 npm run test:e2e:ui      # Run E2E tests with UI
 ```

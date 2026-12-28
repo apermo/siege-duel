@@ -4,8 +4,8 @@ How the game is built internally. [game-rules.md](game-rules.md) defines what th
 [wordpress-integration.md](wordpress-integration.md) defines the surface it exposes to a page; this document defines
 the structure between the two.
 
-These are decisions for an implementation that does not exist yet. Names in code style describe intended contracts and
-may be refined when the code is written. The dependency rules may not be changed without revisiting this document.
+A first implementation lives in `frontend/`: simulation, Canvas 2D renderer, input, score client, shell and a standalone
+host. Audio and the block host do not exist yet. The dependency rules may not be changed without revisiting this document.
 
 ## Goals
 
@@ -85,7 +85,7 @@ the correct board from the next state.
 - The loop caps how many steps it catches up in one frame. A stall longer than that pauses the match rather than
   fast-forwarding it past the players.
 
-The step rate is chosen during M2.
+The step rate is 60 steps per second.
 
 ## Input
 
@@ -130,7 +130,8 @@ A skin is a different theme object. The following rules apply to any future skin
 ## Tooling and tests
 
 - **Build:** `@wordpress/scripts`, the standard toolchain for blocks.
-- **JavaScript unit tests:** Jest through `@wordpress/scripts`, avoiding a second toolchain.
+- **JavaScript unit tests:** Vitest through `@wordpress/scripts`, which is its default runner. This avoids a second
+  toolchain.
 - **Simulation tests** run headless and make up the bulk of the suite.
 - **Boundary check:** a headless test renderer runs a match through the renderer contract. It keeps the boundary honest
   without the cost of a second real frontend.
@@ -154,7 +155,6 @@ these later.
 
 ## Still open
 
-- Simulation step rate.
 - Fullscreen mode and the minimum WordPress version — see
   [wordpress-integration.md](wordpress-integration.md).
 - The open points in [score-api.md](score-api.md), none of which affect the simulation's structure.

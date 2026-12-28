@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Architecture document covering module boundaries, the replaceable renderer and the basis for later skins
 - Score API document covering the optional REST backend for finished matches and standalone frontends
 - Provisional competitive and cooperative leaderboards for submitted matches
+- Playable frontend prototype as a standalone page, with a score client prepared for a later server
 - Legal notice, heritage statement and original-assets-only contribution policy
 - Roadmap from documentation to a first release
 
