@@ -30,7 +30,9 @@ The rules, headless and fully tested. No rendering, no keyboard, no WordPress.
 
 - Grid, tile states and structures ([game-rules.md](game-rules.md) §1–3).
 - The sealing algorithm ([game-rules.md](game-rules.md) §4) — the highest-value test target in the project, including
-  the 4-connected diagonal case in rule 4.3 and the contested-region case in rule 4.6.
+  the diagonal case in rule 4.3 and rings that run along the shoreline or the edge of the grid.
+- Layout format and validation, with one original layout.
+- Removal of loose walls (rule 9.4), including that it never opens a closed ring.
 - Phase state machine and the `SCORE` step's ordered operations (§9).
 - End conditions and tiebreakers (§10).
 
@@ -42,6 +44,8 @@ Ugly, but a real game. Two people can sit down and finish a match.
 - Dual keyboard input with correct held-key handling and scroll suppression.
 - Phase timers, countdown display and phase transitions.
 - Piece queue, movement, rotation and placement.
+- Further original layouts.
+- A first balance pass on attack against defence, since the defaults are estimates.
 - Ends when a full match can be played from `CLAIM` to a win, loss or draw.
 
 ## M4 — WordPress surface
@@ -82,7 +86,8 @@ Explicitly not in the path to a release, and not to be designed for in advance:
 - A standalone frontend outside WordPress, using the same game build and the score API. The boundaries in
   [architecture.md](architecture.md) keep it possible; nothing further is built for it.
 - Easier handling of deletion requests for submitted scores — see [score-api.md](score-api.md).
-- Alternative maps or a map editor.
+- Heavier cannons whose shells leave craters that cannot be built on.
+- A map editor.
 - More than two players.
 - Online play.
 

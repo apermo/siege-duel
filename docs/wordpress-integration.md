@@ -12,7 +12,7 @@ The game is embedded through a **block**. There is no shortcode, and none will b
 - Category: `widgets` (or `embed`; to be confirmed when the block is built).
 - The block renders a container element on the front end. The game itself is driven entirely by client-side JavaScript
   inside that container.
-- Block attributes cover presentation and balance overrides only — grid size, round limit, phase durations.
+- Block attributes cover presentation and balance overrides only — layout, round limit, phase durations.
 
 Editor behaviour: the block shows a static placeholder in the editor rather than a running game. An editor that starts
 capturing arrow keys and `Space` for a game is an editor that has stopped working.
@@ -85,7 +85,7 @@ game accessible to a player who cannot see it, and the documentation should not 
 
 The score API has its own security model in [score-api.md](score-api.md). For everything else:
 
-- Block attributes are author-supplied and must be sanitised and bounds-checked on render. A grid of 100000 columns is
+- Block attributes are author-supplied and must be sanitised and bounds-checked on render. A limit of 100000 rounds is
   an author mistake, not an attack, and should still fail safely.
 - Any value that reaches the DOM is escaped at output.
 - Nothing in the game loop reaches the server. Submitted results do, and are treated as untrusted input.

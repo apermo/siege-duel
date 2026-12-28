@@ -19,8 +19,8 @@ the game reaches a WordPress page is covered in [wordpress-integration.md](wordp
    source of difficulty.
 4. **One resource, earned by geometry.** Firepower is not bought or upgraded. It follows directly from how much
    territory you managed to seal last round. Building well *is* the economy.
-5. **Losses are visible.** Every shell that lands leaves a mark on the shared map. Players should be able to read the
-   state of the match at a glance, without a HUD.
+5. **Losses are visible.** Every wall lost leaves a gap, and enclosed territory is filled in. Players should be able to
+   read the state of the match at a glance, without a HUD.
 
 ## The core loop
 
@@ -30,7 +30,7 @@ A match is a sequence of rounds. Each round runs four phases, and both players p
                       ┌─────────────── round ───────────────┐
    ┌─────────┐    ┌───────┐    ┌───────┐    ┌──────────┐    ┌─────────┐
    │  CLAIM  │───▶│  ARM  │───▶│BOMBARD│───▶│ REBUILD  │───▶│  SCORE  │
-   │  once   │    │ ~8 s  │    │ ~18 s │    │  ~20 s   │    │ instant │
+   │  once   │    │ ~8 s  │    │ ~12 s │    │  ~20 s   │    │ instant │
    └─────────┘    └───────┘    └───────┘    └──────────┘    └─────────┘
                       ▲                                          │
                       └────────── next round, if both live ──────┘
@@ -40,93 +40,98 @@ A match is a sequence of rounds. Each round runs four phases, and both players p
 
 ### 1. Claim
 
-Players pick their starting castle. Each player may only pick from the castles on their own half of the map. A starter
-wall ring is drawn automatically around the chosen castle so that round one begins from a sealed position.
+Players pick their starting castle from those on their own side of the river. A closed wall ring is drawn automatically
+around it, so that round one begins from a sealed position.
 
-The phase ends as soon as both players have confirmed, or when the timer expires — in which case an unclaimed player is
-assigned the castle nearest to their side's edge.
+The phase ends as soon as both players have confirmed, or when the timer expires — in which case a player who has not
+chosen is assigned the default castle of their side.
 
 ### 2. Arm
 
-Each player receives a number of cannons equal to the number of castles they held at the last scoring step, capped at a
-per-round maximum. Cannons must be dropped on free ground *inside* a sealed perimeter. A cannon dropped outside any
-sealed area is rejected and the drop is not consumed.
+Each player starts with a fixed number of cannons. In later rounds they receive as many as the castles they held at the
+last scoring step, capped at a per-round maximum. Cannons are large and must fit entirely inside the player's own
+territory. A cannon dropped anywhere else is rejected and the drop is not consumed.
 
-Unplaced cannons are forfeited when the timer expires. This is deliberate: a player who over-expands and cannot place
-their reward loses tempo.
+The phase ends early once both players are done. Unplaced cannons are forfeited, so space inside the walls is worth
+planning for.
 
 ### 3. Bombard
 
-Each player steers a crosshair over the shared map at a constant speed and fires. A shot is not instantaneous — it has a
-short flight time, so players lead moving intent rather than snapping to a target. Shots are limited to the number of
-cannons the player has standing; a destroyed cannon takes its remaining shots with it.
+Each player steers a crosshair over the shared map at a constant speed and fires. Every cannon can fire again as soon as
+its previous shell has landed, so more cannons mean a faster barrage. A shot is not instantaneous — it has a flight
+time, so players plan their targets instead of reacting.
 
-Impacts destroy walls and cannons and leave craters. Craters matter, because they are unbuildable for the rest of the
-round — a well-placed shell does not just open a hole, it makes that hole expensive to close.
+A shell hits exactly one tile. Precision is the point: a few well-placed small holes are harder to repair than one large
+breach, because the pieces in `REBUILD` rarely fit them. Cannons withstand more than one hit.
 
-Both players' shells fly at the same time. Friendly fire is possible: nothing prevents a player from cratering their own
-territory.
+Both players' shells fly at the same time. Friendly fire is always possible and is a tool, not only a hazard: a player
+can shoot away a badly placed section of their own wall in order to rebuild it properly.
 
 ### 4. Rebuild
 
 The map stops moving and the puzzle starts. Each player is fed a queue of polyomino wall pieces, one at a time, and must
 place them to close every breach opened during `BOMBARD`. Pieces can be moved and rotated; they can only be placed on
-free ground.
+free ground on the player's own side.
+
+Walls must touch side to side, because a corner is not a seal. Territory is filled in the moment a ring closes, so
+players know immediately whether a repair worked. The same phase is how players expand: walling in another castle on
+their side claims it and earns more cannons.
 
 The phase is the real skill test. Perfect play is not "wall off everything" but "decide, in twenty seconds, which
 castles are worth saving and seal exactly those".
 
 ### 5. Score
 
-An automatic step with no input. The game recomputes which castles each player has sealed, awards next round's cannons,
-clears craters, and checks the loss condition. If both players still hold at least one sealed castle, the next round
-begins at `ARM`.
+An automatic step with no input. Loose wall ends crumble first: every wall tile with fewer than two neighbours is
+removed, so abandoned fragments disappear over a few rounds. The game then determines which castles each player has
+sealed, activates or idles cannons, awards next round's cannons and checks the loss condition. If both players still
+hold at least one sealed castle, the next round begins at `ARM`.
 
 ## The map
 
-A single shared grid, split into three vertical bands.
+A single shared grid, divided by a river. The sketch shows the principle, not an actual layout.
 
 ```
- ┌──────────────────────┬────────────┬──────────────────────┐
- │                      │            │                      │
- │   PLAYER 1 GROUND    │   DIVIDE   │   PLAYER 2 GROUND     │
- │                      │  (water)   │                      │
- │   ▣ castle           │            │           castle ▣   │
- │        ▣ castle      │     ▣      │      castle ▣        │
- │                      │  neutral   │                      │
- └──────────────────────┴────────────┴──────────────────────┘
+ ┌───────────────────────────────────────────────┐
+ │                         ~~~~~                 │
+ │    ▣ castle            ~~~~~       ▣ castle   │
+ │                       ~~~~~                   │
+ │            ▣ castle  ~~~~~  ▣ castle          │
+ │                     ~~~~~                     │
+ │    ▣ castle        ~~~~~           ▣ castle   │
+ │    PLAYER 1       ~~~~~            PLAYER 2   │
+ └───────────────────────────────────────────────┘
 ```
 
-- **Home ground.** Each player's starting half. Castles here can only be claimed by that player in the `CLAIM` phase.
-- **The divide.** An impassable water channel. Nothing can be built on it, and it seals a perimeter exactly as a wall
-  does — a shoreline is a legitimate wall. Cannonballs fly over it freely.
-- **Neutral castles.** Castles placed on or near the divide belong to nobody at the start. Any player who fully seals
-  one owns it, and its cannon income, from the next `SCORE` step onward. They are the reason to expand toward danger
-  instead of turtling.
+- **Sides.** Each player builds only on their own side of the river. Both can shoot anywhere.
+- **The river.** Nothing can be built on it, and it does not protect anyone: a ring has to be closed with walls along
+  the shoreline too. Shells fly over it freely.
+- **Layouts.** There are several, each with its own river. Every layout has 180° rotational symmetry, so both players
+  always have the same ground. All layouts are original designs — see [legal.md](legal.md).
+- **Castles.** Each castle belongs to one side but is unclaimed until that side's player encloses it. If its ring is
+  open at `SCORE`, it becomes unclaimed again and can be won back later. The rival can break it open but never take it.
 
-Ownership of a castle is not a flag a player plants — it is a consequence of who has walls around it. A castle can
-change hands purely because the other player sealed it first.
+Players do not compete for the same castles. The conflict comes from bombardment, which is why destroying rival walls
+counts when a match goes to the round limit.
 
 ## Tiles
 
 | Tile | Buildable | Blocks a perimeter | Notes |
 | --- | --- | --- | --- |
 | Ground | yes | no | The default. Wall pieces and cannons go here. |
-| Wall | no | yes | Placed during `REBUILD`, destroyed by shells. |
-| Castle | no | yes | Multi-tile structure. Must be *surrounded*, not covered. |
-| Cannon | no | no | Fires during `BOMBARD`. Destroyed by a direct hit. |
-| Crater | no | no | Left by an impact. Unbuildable until the next `SCORE` step clears it. |
-| Water | no | yes | The divide and the map border. Permanent. |
+| Wall | no | yes | Placed during `REBUILD`. One hit turns it back into ground. |
+| Castle | no | no | Multi-tile structure. Must be completely surrounded by walls. |
+| Cannon | no | no | Multi-tile structure. Fires during `BOMBARD` if it stands in territory. |
+| Water | no | no | The river. Permanent. |
 
-The distinction between *blocks a perimeter* and *buildable* is the heart of the puzzle: craters leave a hole in your
-wall that you cannot immediately plug, and cannons sitting in a breach do not seal it.
+Only walls close a perimeter. A cannon sitting in a breach does not seal it, and it blocks the space a wall would need.
 
 ## Winning and losing
 
-- **Elimination.** A player who holds zero sealed castles at a `SCORE` step loses immediately. If both players hit zero
-  in the same step, the match is a draw.
+- **Elimination.** A player who holds zero sealed castles at a `SCORE` step loses immediately. Any one castle is enough
+  to stay in. If both players hit zero in the same step, the match is a draw.
 - **Round limit.** If both players survive the configured round limit, the winner is decided by sealed castles, then by
-  total sealed area, then by standing cannons. If all three tie, the match is a draw.
+  rival walls destroyed, then by size of territory. If all three tie, the match is a draw.
 
 There is no score in points. The map is the scoreboard. Finished matches can be submitted to an optional leaderboard,
 which records how they ended — see [score-api.md](score-api.md).
@@ -162,6 +167,7 @@ Recording these keeps the first implementation honest:
 - More than two players.
 - Player accounts, matchmaking or verified competitive play. The optional leaderboard is anonymous and unverified.
 - Campaign or level progression.
+- Heavier cannons whose shells leave craters that cannot be built on. A candidate for a later version, not the first.
 
 ## Tuning parameters
 
@@ -169,10 +175,9 @@ Every number in this document is a starting point, not a constant. The values be
 so the game can be balanced without a rewrite. Concrete defaults live in [game-rules.md](game-rules.md).
 
 - Phase durations for `ARM`, `BOMBARD` and `REBUILD`.
-- Grid dimensions and the width of the divide.
 - Castle footprint and the size of the automatic starter ring.
-- Cannons granted per sealed castle, and the per-round cap.
-- Crosshair speed, shell flight time and blast shape.
-- Crater lifetime.
+- Starting cannons, cannons granted per sealed castle, and the per-round cap.
+- Hits needed to destroy a cannon.
+- Crosshair speed, shell flight time and minimum interval between shots.
 - Piece set and queue length for `REBUILD`.
 - Round limit.

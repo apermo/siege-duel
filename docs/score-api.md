@@ -17,8 +17,7 @@ Nothing described here exists yet. It is built in M5 — see [roadmap.md](roadma
 ## What is stored
 
 The game awards no points (see [game-design.md](game-design.md)), so the API stores the **raw result** and derives
-rankings from it. Ranking rules can then change and be
-reapplied to every result still stored.
+rankings from it. Ranking rules can then change and be reapplied to every result still stored.
 
 | Field | Notes |
 | --- | --- |
@@ -27,7 +26,8 @@ reapplied to every result still stored.
 | Outcome | Player 1, player 2 or draw |
 | End reason | Elimination or round limit |
 | Rounds played | |
-| Per player | Sealed castles, sealed tiles, standing cannons (the tiebreakers in rule 10.3), and wall tiles lost to the rival's shells |
+| Per player | Sealed castles, rival wall tiles destroyed and size of territory — the tiebreakers in rule 10.3 |
+| Layout | Identifies the map layout that was played |
 | Balance settings | The configuration the match was played with |
 | Ruleset version | Identifies the rules and defaults in force |
 | Submission time | Set by the server |
@@ -48,10 +48,10 @@ achievements. This is a **provisional set**, to be reviewed once real matches ca
 
 | Leaderboard | Style | Qualifies | Ranked by | Tiebreaker |
 | --- | --- | --- | --- | --- |
-| Blitz | Competitive | Win by elimination | Fewest rounds | Winner's sealed tiles |
-| Landslide | Competitive | Any win | Lead in sealed castles | Lead in sealed tiles |
-| Common Ground | Cooperative | Both survive to the round limit | The *lower* of the two sealed tile counts | Combined sealed tiles |
-| Under Fire | Cooperative | Both survive to the round limit | The *lower* of the two wall losses | Combined sealed tiles |
+| Blitz | Competitive | Win by elimination | Fewest rounds | Winner's territory |
+| Landslide | Competitive | Any win | Lead in sealed castles | Lead in territory |
+| Common Ground | Cooperative | Both survive to the round limit | The *lower* of the two territory sizes | Combined territory |
+| Under Fire | Cooperative | Both survive to the round limit | The *lower* of the two counts of rival wall tiles destroyed | Combined territory |
 
 - Competitive leaderboards list the winner, cooperative ones list both players as a pair.
 - One match can appear on several leaderboards. Players do not choose a mode beforehand, and the rules stay the same.
@@ -154,3 +154,4 @@ Kept for later, and not designed yet:
 
 - Whether the provisional leaderboards hold up in real matches, in particular whether Common Ground has a practical
   maximum that many pairs reach.
+- Whether layouts need separate leaderboards, because the available land can differ between them.
