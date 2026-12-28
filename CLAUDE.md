@@ -4,23 +4,48 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-GitHub template repository for bootstrapping WordPress plugins and themes. Ships both plugin and theme scaffolding; a `setup.sh` script lets developers choose their mode and configures the project accordingly.
+Siege Duel is a local 1v1 arcade game shipped as a WordPress plugin. Two players share one keyboard and one grid,
+cycling through four timed phases — claim a castle, arm it with cannons, bombard the rival, rebuild the walls.
 
-**PHP 8.1+, WordPress 6.4+.** Strict types everywhere (`declare(strict_types=1)`).
+**PHP 8.2+, WordPress 6.4+.** Strict types everywhere (`declare(strict_types=1)`).
 
-## Architecture
+**Current stage: design only.** The repository holds the plugin scaffold and the design documentation. No game code
+exists yet, and the build plan has not been written. Do not start building game logic without an explicit
+instruction — see `docs/roadmap.md` for the intended sequence.
 
-### Dual-mode template (plugin + theme)
+## Documentation
 
-Both modes coexist in the repo. The `setup.sh` script (see #10) removes the irrelevant set after the developer picks a mode.
+The design lives in `docs/` and is the source of truth for behaviour:
 
-**Plugin mode files:** `plugin.php` (main file), `src/Main.php`, `uninstall.php`, `.github/workflows/plugin-check.yml` (dropped if WP.org publishing is declined), `src/Admin/DeactivationFlow.php` + `src/Admin/views/confirm-deactivate.php` (optional, dropped if declined in setup)
-**Theme mode files:** `style.css`, `functions.php`, `src/Theme.php`, `templates/`, `parts/`, `assets/`, `.github/workflows/lhci.yml`, `.lighthouserc.js`, `.wp-env.json`
-**Shared:** `src/` (PSR-4 root), `tests/`, `e2e/` (incl. `helpers/a11y.js` + `a11y.spec.js`), `composer.json`, CI config, DDEV config
+- `docs/game-design.md` — intent: pillars, the phase loop, map, tiles, controls, scope boundaries.
+- `docs/game-rules.md` — the normative rule set, numbered and testable. When an implementation and this file disagree,
+  one of them is a bug; decide which before writing code.
+- `docs/architecture.md` — module boundaries, simulation, renderer contract, theming, tooling.
+- `docs/score-api.md` — optional score collection: REST API, storage, abuse prevention, privacy.
+- `docs/wordpress-integration.md` — block surface, runtime boundary, i18n, accessibility, security.
+- `docs/legal.md` — fan-project statement and asset policy.
+- `docs/roadmap.md` — milestones.
+- `docs/traduttore-registry.md` — optional self-hosted translation delivery.
 
-### Key conventions
+## Project-specific constraints
 
-- PSR-4 autoloading under `src/`
+These are decisions, not preferences. Changing any of them is a conversation, not a refactor.
+
+- **Block, never a shortcode.** The game is embedded through the `siege-duel/game` block.
+- **No server during a match.** Playing makes no server requests. Only a finished match may be submitted, once and with
+  the players' consent, to the score API in `docs/score-api.md`. The game must stay fully playable without it.
+- **The game does not depend on WordPress.** Only the host layer knows about it, so a standalone frontend stays
+  possible.
+- **Submitted scores are unverified.** Treat them as untrusted input and never present them as proven.
+- **Original assets only.** No code, art, audio, level data or branding from any commercial game, not even as a
+  placeholder. See `docs/legal.md`.
+- **No trademarked game title** in the plugin name, slug, text domain, package name, block name, identifiers, asset
+  filenames or any user-facing string. References belong in documentation, in context, with the disclaimer.
+- **Colour is never the only signal.** Player identity must also differ in pattern or shape.
+
+## Key conventions
+
+- PSR-4 autoloading under `src/`, namespace `Apermo\Siege_Duel`
 - Coding standards: `apermo/apermo-coding-standards` ^3.0 (PHPCS). Docblock
   summaries must be third-person singular (`Initializes the plugin`, not
   `Initialize the plugin`) — enforced by the 2.8+ summary sniff. The 3.0
@@ -31,7 +56,9 @@ Both modes coexist in the repo. The `setup.sh` script (see #10) removes the irre
 - Test suites: `tests/Unit/` and `tests/Integration/`
 - E2E + a11y: Playwright + `@axe-core/playwright` via `e2e/helpers/a11y.js`
   (WCAG 2.1 AA defaults). Sample `e2e/a11y.spec.js` ships as `test.skip` —
-  unskip once the project has a surface worth auditing.
+  unskip once the block has a rendered surface worth auditing.
+- No JavaScript unit test runner is configured yet. The decision is Jest through
+  `@wordpress/scripts` — see `docs/architecture.md`.
 
 ## Commands
 
@@ -55,7 +82,7 @@ ddev start && ddev orchestrate   # Full WordPress environment
 - Uses `apermo/ddev-orchestrate` addon
 - Project type is `php` (not `wordpress`), so WP-CLI uses a custom `ddev wp` command wrapper
 - WordPress installs into `.ddev/wordpress/` subdirectory (keeps project root clean)
-- `ddev-orchestrate` symlinks the project into the WP plugins/themes directory automatically
+- `ddev-orchestrate` symlinks the project into the WP plugins directory automatically
 
 ## Git Hooks
 
@@ -72,16 +99,17 @@ Both hooks activate automatically on `npm install` via the `prepare` script.
 
 All workflows call reusables from `apermo/reusable-workflows`.
 
-- `ci.yml` — PHPCS + PHPStan + PHPUnit across PHP 8.1, 8.2, 8.3, 8.4
+- `ci.yml` — PHPCS + PHPStan + PHPUnit across PHP 8.2, 8.3, 8.4
 - `integration.yml` — WP integration tests (real WP + MySQL, multisite matrix)
 - `e2e.yml` — Playwright E2E tests (passes `a11y: true` for axe-core checks)
-- `lhci.yml` — Lighthouse CI (theme mode only; a11y ≥ 90, performance ≥ 80)
-- `plugin-check.yml` — WordPress Plugin Check via `wordpress/plugin-check-action`
-  (plugin mode + WP.org publishing only; guarded with
-  `if: github.repository != 'apermo/template-wordpress'` so the template repo itself doesn't fail)
 - `wp-beta.yml` — Nightly WP beta/RC compatibility check
-- `release.yml` — CHANGELOG-driven releases
+- `release.yml` / `prerelease.yml` — CHANGELOG-driven releases
 - `pr-validation.yml` — conventional commit and changelog checks
+- `stale.yml` — stale issue and PR handling
+
+WordPress.org publishing is not set up: `plugin-check.yml`, `wporg-deploy.yml`,
+`readme.txt` and `.wordpress-org/` were dropped during setup. Restore them from
+the template if the plugin is ever submitted to the directory.
 
 ### Integration test environment
 
@@ -121,7 +149,12 @@ Accessibility assertions: use `expectNoA11yViolations(page)` from
 formats violations for readable failure output. `ignoreHTTPSErrors: true`
 is set in `playwright.config.js` to tolerate DDEV's self-signed cert.
 
-## Template Sync (for derived projects)
+Note that axe cannot audit anything drawn inside a canvas. Contrast, motion and
+non-colour differentiation inside the game are a manual review responsibility.
+
+## Template Sync
+
+This project derives from `apermo/template-wordpress`. To pull upstream changes:
 
 ```bash
 git remote add template https://github.com/apermo/template-wordpress.git
@@ -130,17 +163,6 @@ git checkout -b chore/sync-template
 git merge template/main --allow-unrelated-histories
 ```
 
-## Post-setup checklist (for derived projects)
+## Outstanding setup
 
-After running `setup.sh` on a new project derived from this template, remind the user to:
-
-- Add the `CODECOV_TOKEN` repository secret (Settings > Secrets > Actions) for code coverage reporting
-
-## Placeholder conventions
-
-The setup script replaces these across all files:
-- `plugin-name` → slug (kebab-case)
-- `Plugin_Name` → PascalCase
-- `PLUGIN_NAME` → UPPER_SNAKE_CASE
-- `plugin_name` → snake_case
-- Placeholder namespace → chosen namespace
+- Add the `CODECOV_TOKEN` repository secret (Settings > Secrets > Actions) for code coverage reporting.
