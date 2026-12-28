@@ -34,10 +34,7 @@ const aim = ( player, x, y ) => {
 	state.players[ player ].crosshair = { x: x + 0.5, y: y + 0.5 };
 };
 
-/**
- * Removes a player's walls and leaves their castles open.
- * @param player
- */
+// Leaves all castles of a player open.
 const breakWalls = ( player ) => {
 	state.tiles = state.tiles.map( ( value, i ) =>
 		value === TILE.WALL && state.sides[ i ] === player ? TILE.GROUND : value

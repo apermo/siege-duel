@@ -166,11 +166,9 @@ function startPhase( state, phase, events ) {
  * Turns a held direction into single tile moves: one immediately, then
  * repeated after a delay.
  *
- * @param {Object} state      Match state.
- * @param {Object} player     Player state.
- * @param {Object} command    Player command.
- * @param          command.dx
- * @param          command.dy
+ * @param {Object} state   Match state.
+ * @param {Object} player  Player state.
+ * @param {Object} command Player command with the held direction.
  * @return {{dx: number, dy: number}} Movement for this step.
  */
 function takeTileMove( state, player, command ) {
