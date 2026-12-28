@@ -155,6 +155,6 @@ these later.
 - Simulation step rate.
 - Fullscreen mode and the minimum WordPress version — see
   [wordpress-integration.md](wordpress-integration.md).
-- The open points in [score-api.md](score-api.md), chiefly how results are ranked.
+- The open points in [score-api.md](score-api.md), none of which affect the simulation's structure.
 - The gameplay questions in [game-rules.md](game-rules.md) §12. Contested regions (rule 4.6) should be settled first,
   because they affect the sealing algorithm.

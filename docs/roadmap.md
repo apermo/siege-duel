@@ -58,7 +58,7 @@ The prototype becomes a plugin someone can install.
 
 Finished matches can be collected and listed. Defined in [score-api.md](score-api.md).
 
-- Settle the open questions there, above all the ranking.
+- Settle the open questions there and review the provisional leaderboards against real matches.
 - Custom table, REST endpoints, validation and rate limiting, covered by integration tests.
 - Settings for enabling collection, allowed origins and retention, plus moderation in the admin.
 - Score client and the submission step after a match.

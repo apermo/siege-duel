@@ -26,7 +26,7 @@ rankings from it. Ranking rules can then change without losing data.
 | Outcome | Player 1, player 2 or draw |
 | End reason | Elimination or round limit |
 | Rounds played | |
-| Per player | Sealed castles, sealed tiles, standing cannons — the tiebreakers in rule 10.3 |
+| Per player | Sealed castles, sealed tiles, standing cannons (the tiebreakers in rule 10.3), and wall tiles lost to the rival's shells |
 | Balance settings | The configuration the match was played with |
 | Ruleset version | Identifies the rules and defaults in force |
 | Submission time | Set by the server |
@@ -37,6 +37,30 @@ Post types and options are not used for results.
 Only matches played with the default balance settings are ranked, and only against the same ruleset version. Other
 results are not comparable.
 
+## Leaderboards
+
+There is no single ranking, because beating the rival quickly and building something together are different
+achievements. This is a **provisional set**, to be reviewed once real matches can be played.
+
+| Leaderboard | Style | Qualifies | Ranked by | Tiebreaker |
+| --- | --- | --- | --- | --- |
+| Blitz | Competitive | Win by elimination | Fewest rounds | Winner's sealed tiles |
+| Landslide | Competitive | Any win | Lead in sealed castles | Lead in sealed tiles |
+| Common Ground | Cooperative | Both survive to the round limit | The *lower* of the two sealed tile counts | Combined sealed tiles |
+| Under Fire | Cooperative | Both survive to the round limit | The *lower* of the two wall losses | Combined sealed tiles |
+
+- Competitive leaderboards list the winner, cooperative ones list both players as a pair.
+- One match can appear on several leaderboards. Players do not choose a mode beforehand, and the rules stay the same.
+- Cooperative rankings use the lower value so that both players have to contribute. One strong player cannot carry the
+  pair.
+- Under Fire rewards pairs who bombard each other heavily and still rebuild in time, so peaceful play is not the only
+  cooperative strategy. Walls a player destroys themselves do not count.
+- Blitz counts rounds rather than time, because phase durations are fixed and a defeat is only decided at `SCORE`.
+- Remaining ties go to the earlier submission.
+
+Working together is the point of the cooperative leaderboards. On the competitive ones, a player can still lose on
+purpose; that cannot be detected and is accepted.
+
 ## Endpoints
 
 The namespace is versioned from the start. Breaking changes require a new version.
@@ -44,7 +68,7 @@ The namespace is versioned from the start. Breaking changes require a new versio
 | Request | Access | Purpose |
 | --- | --- | --- |
 | `POST /siege-duel/v1/scores` | public | Submits one finished match |
-| `GET /siege-duel/v1/scores` | public | Lists visible results, paginated |
+| `GET /siege-duel/v1/scores` | public | Lists visible results for one leaderboard, paginated |
 
 Moderation happens in the WordPress admin and requires a capability. Public responses contain only what a leaderboard
 displays, never data used for abuse prevention.
@@ -81,7 +105,8 @@ Display names can be personal data, and so can IP addresses used for rate limiti
 
 ## Open questions
 
-- The ranking itself: what a leaderboard for a local two-player game should reward.
+- Whether the provisional leaderboards hold up in real matches, in particular whether Common Ground has a practical
+  maximum that many pairs reach.
 - Default retention period and rate limits.
 - Whether results appear immediately or only after approval.
 - How a player without an account can prove that a result is theirs when requesting deletion.
