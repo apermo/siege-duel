@@ -10,7 +10,7 @@ cycling through four timed phases — claim a castle, arm it with cannons, bomba
 **PHP 8.1+, WordPress 6.4+.** Strict types everywhere (`declare(strict_types=1)`).
 
 **Current stage: design only.** The repository holds the plugin scaffold and the design documentation. No game code
-exists yet, and implementation planning has not happened. Do not start building game logic without an explicit
+exists yet, and the build plan has not been written. Do not start building game logic without an explicit
 instruction — see `docs/roadmap.md` for the intended sequence.
 
 ## Documentation
@@ -20,6 +20,7 @@ The design lives in `docs/` and is the source of truth for behaviour:
 - `docs/game-design.md` — intent: pillars, the phase loop, map, tiles, controls, scope boundaries.
 - `docs/game-rules.md` — the normative rule set, numbered and testable. When an implementation and this file disagree,
   one of them is a bug; decide which before writing code.
+- `docs/architecture.md` — module boundaries, simulation, renderer contract, theming, tooling.
 - `docs/wordpress-integration.md` — block surface, client-only runtime boundary, i18n, accessibility, security.
 - `docs/legal.md` — fan-project statement and asset policy.
 - `docs/roadmap.md` — milestones.
@@ -52,8 +53,8 @@ These are decisions, not preferences. Changing any of them is a conversation, no
 - E2E + a11y: Playwright + `@axe-core/playwright` via `e2e/helpers/a11y.js`
   (WCAG 2.1 AA defaults). Sample `e2e/a11y.spec.js` ships as `test.skip` —
   unskip once the block has a rendered surface worth auditing.
-- No JavaScript unit test runner is configured yet. Picking one is part of the
-  implementation planning milestone.
+- No JavaScript unit test runner is configured yet. The decision is Jest through
+  `@wordpress/scripts` — see `docs/architecture.md`.
 
 ## Commands
 

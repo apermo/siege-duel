@@ -1,8 +1,8 @@
 # WordPress Integration
 
 How Siege Duel reaches a page. This document defines the *surface* the plugin exposes and the constraints any
-implementation has to satisfy. It deliberately stops short of architecture — module layout, state representation and
-render strategy are decided in the implementation planning step, not here.
+implementation has to satisfy. Module layout, state representation and render strategy are covered in
+[architecture.md](architecture.md).
 
 ## Delivery surface
 
@@ -93,9 +93,5 @@ Small surface, but not zero:
 
 To be resolved during implementation planning:
 
-- Canvas versus DOM rendering, and whether the grid warrants WebGL. A 48 × 32 grid almost certainly does not.
-- Whether balance tunables belong in block attributes, a settings page, or both — and whether a settings page is worth
-  its own maintenance cost.
 - Whether the block should offer a fullscreen presentation mode, and what that does to focus management.
-- Build tooling: `@wordpress/scripts` versus a hand-rolled build. The template ships neither today.
 - Minimum WordPress version. The template baseline is 6.4; block API requirements may push this up.

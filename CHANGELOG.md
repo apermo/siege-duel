@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Game design document covering pillars, the four-phase loop, map, tiles and controls
 - Normative rules reference with default balance values and open questions
 - WordPress integration document covering the block surface, client-only runtime boundary, i18n and accessibility
+- Architecture document covering module boundaries, the replaceable renderer and the basis for later skins
 - Legal notice, heritage statement and original-assets-only contribution policy
 - Roadmap from documentation to a first release
 

@@ -9,7 +9,8 @@ are no dates.
 written down: [game-design.md](game-design.md), [game-rules.md](game-rules.md),
 [wordpress-integration.md](wordpress-integration.md), [legal.md](legal.md).
 
-No game code exists yet, by intent. Implementation planning is a separate, deliberate step that has not happened.
+No game code exists yet, by intent. Implementation planning (M1) has begun with the decisions in
+[architecture.md](architecture.md); the build plan itself is still to be written.
 
 ## M1 — Implementation planning
 
@@ -17,11 +18,9 @@ Turns the rules into a build plan. Nothing here ships.
 
 - Resolve the open questions in [game-rules.md](game-rules.md) §12 and
   [wordpress-integration.md](wordpress-integration.md).
-- Decide the grid and match state representation.
-- Decide the render approach and the build tooling.
-- Define the module boundaries: simulation, rendering, input, phase orchestration.
-- Decide how the simulation is tested without a browser, and where the JavaScript test runner comes from — the template
-  ships PHPUnit and Playwright, but no unit test runner for JavaScript.
+- Settle the remaining points in [architecture.md](architecture.md). State representation, rendering, module boundaries,
+  build tooling and the JavaScript test runner are already decided there.
+- Break M2 down into testable steps.
 
 The exit criterion is a plan detailed enough that M2 can start with tests.
 
