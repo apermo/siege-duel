@@ -7,7 +7,8 @@
     "build": "wp-scripts build ./frontend/src/hosts/standalone.js --output-path=build/standalone --webpack-no-externals",
     "start": "wp-scripts start ./frontend/src/hosts/standalone.js --output-path=build/standalone --webpack-no-externals",
     "lint:js": "wp-scripts lint-js frontend",
-    "test:js": "wp-scripts test-unit-js frontend"
+    "test:js": "wp-scripts test-unit-js frontend/src",
+    "test:frontend": "playwright test --config frontend/playwright.config.js"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.0",
