@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Siege Duel is a local 1v1 arcade game shipped as a WordPress plugin. Two players share one keyboard and one grid,
 cycling through four timed phases — claim a castle, arm it with cannons, bombard the rival, rebuild the walls.
 
-**PHP 8.1+, WordPress 6.4+.** Strict types everywhere (`declare(strict_types=1)`).
+**PHP 8.2+, WordPress 6.4+.** Strict types everywhere (`declare(strict_types=1)`).
 
 **Current stage: design only.** The repository holds the plugin scaffold and the design documentation. No game code
 exists yet, and the build plan has not been written. Do not start building game logic without an explicit
@@ -95,7 +95,7 @@ Both hooks activate automatically on `npm install` via the `prepare` script.
 
 All workflows call reusables from `apermo/reusable-workflows`.
 
-- `ci.yml` — PHPCS + PHPStan + PHPUnit across PHP 8.1, 8.2, 8.3, 8.4
+- `ci.yml` — PHPCS + PHPStan + PHPUnit across PHP 8.2, 8.3, 8.4
 - `integration.yml` — WP integration tests (real WP + MySQL, multisite matrix)
 - `e2e.yml` — Playwright E2E tests (passes `a11y: true` for axe-core checks)
 - `wp-beta.yml` — Nightly WP beta/RC compatibility check
