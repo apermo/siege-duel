@@ -14,6 +14,7 @@
 /wp-tests-config.php.dist export-ignore
 /e2e/               export-ignore
 /docs/              export-ignore
+/frontend/          export-ignore
 /playwright.config.js export-ignore
 /package.json       export-ignore
 /package-lock.json  export-ignore
