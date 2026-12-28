@@ -60,7 +60,8 @@ Finished matches can be collected and listed. Defined in [score-api.md](score-ap
 
 - Settle the open questions there and review the provisional leaderboards against real matches.
 - Custom table, REST endpoints, validation and rate limiting, covered by integration tests.
-- Settings for enabling collection, allowed origins, approval and retention, plus moderation in the admin.
+- Settings for enabling collection, allowed origins, approval, rate limit and retention, plus moderation in the
+  admin.
 - Score client and the submission step after a match.
 - Privacy policy text and complete removal on uninstall.
 

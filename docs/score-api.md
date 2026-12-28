@@ -17,7 +17,8 @@ Nothing described here exists yet. It is built in M5 — see [roadmap.md](roadma
 ## What is stored
 
 The game awards no points (see [game-design.md](game-design.md)), so the API stores the **raw result** and derives
-rankings from it. Ranking rules can then change without losing data.
+rankings from it. Ranking rules can then change and be
+reapplied to every result still stored.
 
 | Field | Notes |
 | --- | --- |
@@ -30,13 +31,15 @@ rankings from it. Ranking rules can then change without losing data.
 | Balance settings | The configuration the match was played with |
 | Ruleset version | Identifies the rules and defaults in force |
 | Submission time | Set by the server |
+| IP address | Kept for abuse prevention only, cleared on its own schedule — see [Retention](#retention) |
 | Status | Pending, approved or trashed; set by the server, never by the client |
 
 Results live in a **custom database table**, because rankings need sorted and filtered queries over several columns.
 Post types and options are not used for results.
 
 Only matches played with the default balance settings are ranked, and only against the same ruleset version. Other
-results are not comparable.
+results are not comparable. A match that qualifies for no leaderboard is not accepted, and the game does not offer to
+submit it.
 
 ## Leaderboards
 
@@ -100,7 +103,7 @@ have no identity that could be recognised.
 - Every field is validated against a strict schema. Unknown fields, impossible values and contradictory results are
   rejected, for example a draw by elimination in which one player still holds a castle.
 - Names have a length limit, are stored as plain text and are escaped on output.
-- Submissions are rate limited per client.
+- Submissions are rate limited per IP address. **Default:** 10 per hour, editable by the site owner.
 
 Verifying a match by replaying its seed and commands on the server is **not planned**. It would need a JavaScript
 runtime next to WordPress or a second implementation of the rules in PHP.
@@ -110,14 +113,34 @@ runtime next to WordPress or a second implementation of the rules in PHP.
 Display names can be personal data, and so can IP addresses used for rate limiting.
 
 - Players are told what is submitted and published before they confirm. Submission is never automatic.
-- IP addresses are not stored with results. Rate limiting uses a short-lived, keyed hash.
-- Results have a configurable retention period and can be deleted individually.
+- IP addresses are visible to moderators only and never appear in API responses.
+- Any result can be deleted individually at any time.
 - The plugin supplies suggested text for the site's privacy policy.
 - Uninstalling removes the table and all related options.
+
+## Retention
+
+Results and IP addresses have **separate** retention settings, so an IP address can be removed without touching the
+score. All values are editable by the site owner.
+
+| Data | Default |
+| --- | --- |
+| Approved result, including names | Kept while it is on at least one leaderboard, then deleted |
+| Leaderboard size | 100 entries per leaderboard and ruleset version |
+| IP address | Cleared after 7 days; the result stays |
+| Pending result | Kept until it is moderated |
+| Trashed result | Deleted after 30 days, as WordPress does for comments |
+
+- Names have no expiry of their own. They stay exactly as long as the result they belong to.
+- The site owner can choose to keep results that have dropped off every leaderboard.
+- The IP address is cleared on schedule whatever the status of the result, including pending ones.
+- A scheduled daily task does the cleanup.
+
+Deleting results that drop off is permanent. If a later version adds a leaderboard or changes a ranking, those results
+are not available to it.
 
 ## Open questions
 
 - Whether the provisional leaderboards hold up in real matches, in particular whether Common Ground has a practical
   maximum that many pairs reach.
-- Default retention period and rate limits.
 - How a player without an account can prove that a result is theirs when requesting deletion.
