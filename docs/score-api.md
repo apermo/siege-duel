@@ -30,6 +30,7 @@ rankings from it. Ranking rules can then change without losing data.
 | Balance settings | The configuration the match was played with |
 | Ruleset version | Identifies the rules and defaults in force |
 | Submission time | Set by the server |
+| Status | Pending, approved or trashed; set by the server, never by the client |
 
 Results live in a **custom database table**, because rankings need sorted and filtered queries over several columns.
 Post types and options are not used for results.
@@ -68,10 +69,22 @@ The namespace is versioned from the start. Breaking changes require a new versio
 | Request | Access | Purpose |
 | --- | --- | --- |
 | `POST /siege-duel/v1/scores` | public | Submits one finished match |
-| `GET /siege-duel/v1/scores` | public | Lists visible results for one leaderboard, paginated |
+| `GET /siege-duel/v1/scores` | public | Lists approved results for one leaderboard, paginated |
 
-Moderation happens in the WordPress admin and requires a capability. Public responses contain only what a leaderboard
-displays, never data used for abuse prevention.
+Public responses contain only what a leaderboard displays, never data used for abuse prevention.
+
+## Moderation
+
+Moderation follows the model WordPress uses for comments, so site owners already know how it works.
+
+- **Results need approval by default.** A new submission is pending and appears on no leaderboard until it is approved.
+- A setting lets the site owner publish results immediately instead. Changing it affects new submissions only.
+- The admin lists results by status, with single and bulk actions to approve, unapprove, trash and permanently delete.
+  Access requires a capability.
+- The response to a submission states whether the result is pending or published, and the game tells the players.
+
+WordPress can also auto-approve commenters it has approved before. That does not carry over, because anonymous players
+have no identity that could be recognised.
 
 ## Access from other domains
 
@@ -88,7 +101,6 @@ displays, never data used for abuse prevention.
   rejected, for example a draw by elimination in which one player still holds a castle.
 - Names have a length limit, are stored as plain text and are escaped on output.
 - Submissions are rate limited per client.
-- An administrator can hide and delete results.
 
 Verifying a match by replaying its seed and commands on the server is **not planned**. It would need a JavaScript
 runtime next to WordPress or a second implementation of the rules in PHP.
@@ -108,5 +120,4 @@ Display names can be personal data, and so can IP addresses used for rate limiti
 - Whether the provisional leaderboards hold up in real matches, in particular whether Common Ground has a practical
   maximum that many pairs reach.
 - Default retention period and rate limits.
-- Whether results appear immediately or only after approval.
 - How a player without an account can prove that a result is theirs when requesting deletion.
