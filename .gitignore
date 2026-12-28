@@ -10,3 +10,6 @@ test-results/
 
 # WordPress core (downloaded by DDEV orchestrate)
 .ddev/wordpress/
+
+# Frontend build output
+build/

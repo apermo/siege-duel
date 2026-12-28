@@ -3,12 +3,20 @@
   "scripts": {
     "prepare": "husky",
     "test:e2e": "playwright test",
-    "test:e2e:ui": "playwright test --ui"
+    "test:e2e:ui": "playwright test --ui",
+    "build": "wp-scripts build ./frontend/src/hosts/standalone.js --output-path=build/standalone --webpack-no-externals",
+    "start": "wp-scripts start ./frontend/src/hosts/standalone.js --output-path=build/standalone --webpack-no-externals",
+    "lint:js": "wp-scripts lint-js frontend",
+    "test:js": "wp-scripts test-unit-js frontend"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.0",
     "@playwright/test": "^1.50",
+    "@wordpress/i18n": "^7.4.1",
+    "@wordpress/scripts": "^38.0.1",
     "husky": "^9.1.7",
-    "lint-staged": "^15.2.10"
+    "lint-staged": "^15.2.10",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
   }
 }
